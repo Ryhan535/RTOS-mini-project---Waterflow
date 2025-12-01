@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "author": "Aulia Rayhan",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp",
+      "top": -105.78,
+      "left": 225.37,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -99.6,
+      "left": 349.4,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": -147.4,
+      "left": 345.6,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-lcd2004",
+      "id": "lcd1",
+      "top": 44.8,
+      "left": -157.6,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay1",
+      "top": -39,
+      "left": 16,
+      "rotate": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-stepper-motor",
+      "id": "stepper1",
+      "top": 95.79,
+      "left": 526.77,
+      "rotate": 180,
+      "attrs": { "size": "17" }
+    },
+    { "type": "wokwi-a4988", "id": "drv1", "top": 4.8, "left": 427.2, "attrs": {} },
+    {
+      "type": "wokwi-ky-040",
+      "id": "encoder1",
+      "top": 157.4,
+      "left": 314.7,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": -133.4,
+      "left": 65.9,
+      "rotate": 270,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "lcd1:SDA", "esp:8", "green", [ "h-28.8", "v-57.4", "h412.85" ] ],
+    [ "lcd1:SCL", "esp:9", "green", [ "h-28.8", "v125.1", "h393.6", "v-172.8" ] ],
+    [ "esp:5V", "lcd1:VCC", "red", [ "h-28.85", "v-48", "h-345.6", "v19.2" ] ],
+    [ "lcd1:GND", "esp:GND.1", "black", [ "h0", "v-28.8", "h374.4", "v76.8" ] ],
+    [ "pot1:SIG", "esp:4", "green", [ "h0" ] ],
+    [ "pot1:VCC", "esp:5V", "red", [ "h67.2", "v173.6" ] ],
+    [ "pot1:GND", "esp:GND.1", "black", [ "h86.4", "v163.2" ] ],
+    [ "encoder1:CLK", "esp:19", "green", [ "v0" ] ],
+    [ "encoder1:DT", "esp:20", "green", [ "v0" ] ],
+    [ "encoder1:SW", "esp:21", "green", [ "v0" ] ],
+    [ "encoder1:VCC", "esp:5V", "red", [ "v9.6", "h-105.2", "v-28.8" ] ],
+    [ "encoder1:GND", "esp:GND.4", "black", [ "v-9.6", "h-66.4" ] ],
+    [ "drv1:SLEEP", "drv1:RESET", "yellow", [ "h-19.2", "v-9.6" ] ],
+    [ "drv1:STEP", "esp:48", "yellow", [ "h0" ] ],
+    [ "drv1:DIR", "esp:47", "yellow", [ "h0" ] ],
+    [ "drv1:GND.2", "drv1:GND.1", "black", [ "h-9.45", "v57.6" ] ],
+    [ "drv1:VDD", "esp:5V", "red", [ "h-19.05", "v76.88", "h-192", "v-28.8" ] ],
+    [ "drv1:1B", "stepper1:B-", "green", [ "h0" ] ],
+    [ "stepper1:B+", "drv1:1A", "green", [ "v0" ] ],
+    [ "stepper1:A+", "drv1:2A", "green", [ "v0" ] ],
+    [ "stepper1:A-", "drv1:2B", "green", [ "v0" ] ],
+    [ "led1:A", "esp:1", "green", [ "v0" ] ],
+    [ "led1:C", "esp:GND.2", "black", [ "h-9.2", "v-19.2" ] ],
+    [ "btn1:2.l", "esp:2", "green", [ "v57.8", "h-28.8" ] ],
+    [ "btn1:1.l", "esp:GND.2", "black", [ "h-19.2", "v-38.4", "h-86.4" ] ],
+    [ "relay1:VCC", "esp:5V", "red", [ "h57.6", "v115.2" ] ],
+    [ "relay1:GND", "esp:GND.1", "black", [ "h76.8", "v134.8" ] ],
+    [ "relay1:IN", "esp:5", "green", [ "h48", "v-28.6" ] ]
+  ],
+  "dependencies": {}
+}
