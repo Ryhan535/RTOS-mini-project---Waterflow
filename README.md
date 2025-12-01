@@ -3,9 +3,11 @@
 Project ini adalah sistem **pengontrol aliran air otomatis** berbasis **ESP32-S3**, menggunakan **FreeRTOS dual-core**, **stepper motor**, **relay**, sensor input (potensiometer & rotary encoder), serta LCD I2C 20x4.
 Proyek dikembangkan menggunakan **VSCode + PlatformIO**, dan menyediakan simulasi hardware melalui **Wokwi**.
 
+Wokwi Project: https://wokwi.com/projects/449098085916620801
+
 ---
 
-## **Fitur Utama**
+### **Fitur Utama**
 
 * Penghitungan volume air real-time (L/s)
 * Pengaturan target liter via potensiometer
@@ -51,7 +53,7 @@ Proyek dikembangkan menggunakan **VSCode + PlatformIO**, dan menyediakan simulas
 
 <img width="1201" height="584" alt="Screenshot 2025-12-01 150721" src="https://github.com/user-attachments/assets/2ae23c78-0e2c-45d5-b2a9-8d786e0aed04" />
 
-Diagram Wokwi dapat dilihat pada file: **`diagram.json`**.
+#### Wiring Wokwi juga dapat dilihat pada file: **`diagram.json`**.
 
 ---
 
@@ -73,7 +75,7 @@ Program menggunakan **FreeRTOS** dengan dua task:
 
 * Menampilkan status sistem ke LCD
 * Menampilkan target, flow rate, volume, dan status running
-* Tampilan berbeda untuk berbagai kondisi:
+* Tampilan untuk beberapa kondisi:
 
   * standby
   * running
@@ -84,30 +86,20 @@ Program menggunakan **FreeRTOS** dengan dua task:
 
 ## **Menjalankan Project**
 
+
 ### **1. Clone Repository**
-
-```
-git clone <repository-url>
-cd <folder-project>
+   ```bash
+   git clone https://github.com/Ryhan535/RTOS-mini-project-Waterflow.git
 ```
 
-### **2. Buka di VSCode + PlatformIO**
-
-### **3. Upload ke Board**
-
-```
-platformio run --target upload
-```
-
-### **4. Monitor Serial**
+   ```bash
+   cd RTOS-mini-project-Waterflow  
 
 ```
-platformio device monitor
-```
 
----
+### **2. Build program**
 
-## **Simulasi di Wokwi**
+### **3. Simulasi di Wokwi**
 
 * Buka file `diagram.json` pada editor Wokwi
 * Upload file `main.cpp`
